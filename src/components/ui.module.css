@@ -1,0 +1,38 @@
+.lang {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2px;
+}
+
+.langItem {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 38px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.langItem:hover {
+  color: var(--text);
+}
+
+.langItem[aria-current='true'] {
+  background: rgba(250, 248, 242, 0.12);
+  color: var(--text);
+}
+
+@media (max-width: 480px) {
+  .langItem {
+    min-width: 36px;
+    font-size: 13px;
+  }
+}

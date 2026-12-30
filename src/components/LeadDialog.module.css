@@ -1,0 +1,491 @@
+.dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(600px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: #0f0e0d;
+  color: var(--text);
+  overflow: hidden;
+  font-size: 17px;
+}
+
+.dialog[open] {
+  animation: slide 0.35s var(--ease);
+}
+
+.dialog::backdrop {
+  background: rgba(5, 5, 5, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.sheet {
+  --pad: 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px var(--pad) 16px;
+}
+
+.topTitle {
+  margin-right: auto;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.close:hover {
+  border-color: var(--line-strong);
+}
+
+.progress {
+  padding: 0 var(--pad);
+}
+
+.segments {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+
+.segments span {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background-color 0.3s;
+}
+
+.segments span[data-on='true'] {
+  background: var(--accent);
+}
+
+.stepLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px var(--pad) 32px;
+}
+
+.step {
+  animation: enter 0.3s var(--ease);
+}
+
+.q {
+  margin-bottom: 28px;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  outline: none;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 62px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 550;
+  line-height: 1.3;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice:hover {
+  border-color: var(--line-strong);
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(232, 213, 168, 0.08);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  transition:
+    border 0.2s var(--ease),
+    background-color 0.2s;
+}
+
+.choice input:checked + .mark {
+  border: 6px solid var(--accent);
+}
+
+.choiceLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.extra {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cities {
+  margin-top: 28px;
+  animation: enter 0.3s var(--ease);
+}
+
+.cityRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(250, 248, 242, 0.04);
+  font-size: 17px;
+  line-height: 1.45;
+  transition: border-color 0.2s;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--accent);
+  outline-offset: 0;
+}
+
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #8d8a83;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.message {
+  font-size: 16px;
+  min-height: 200px;
+  field-sizing: content;
+  max-height: 420px;
+}
+
+.summaryHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 16px;
+  margin-top: 24px;
+}
+
+.hintRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.skip {
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.error {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--error);
+}
+
+.choices .error {
+  margin-top: 0;
+}
+
+.textBtn {
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.terms {
+  margin-top: 20px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.fallback {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-size: 15px;
+  color: var(--muted);
+  scroll-margin: 16px;
+}
+
+.fallbackTitle {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.phone {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  user-select: all;
+}
+
+.fallbackActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ghost,
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  transition: border-color 0.2s;
+}
+
+.ghost:hover,
+.back:hover {
+  border-color: var(--text);
+}
+
+.bottom {
+  padding: 16px var(--pad) calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: #0f0e0d;
+}
+
+.sendNote {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  gap: 10px;
+}
+
+.next {
+  flex: 1;
+  min-height: 54px;
+  padding: 12px 20px;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .dialog {
+    width: 100%;
+    border-left: 0;
+  }
+  .dialog[open] {
+    animation-name: enter;
+  }
+  .sheet {
+    --pad: 20px;
+  }
+  .top {
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-bottom: 14px;
+  }
+  .body {
+    padding-top: 22px;
+  }
+  .q {
+    margin-bottom: 22px;
+  }
+  .choice {
+    min-height: 58px;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .bottom {
+    padding-top: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .back {
+    padding-inline: 14px;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .send {
+    padding-inline: 12px;
+    gap: 8px;
+    font-size: 16px;
+  }
+  .send svg {
+    display: none;
+  }
+  .ghost {
+    flex: 1 1 100%;
+  }
+  .step[data-step='5'] .q {
+    margin-bottom: 14px;
+    font-size: 26px;
+  }
+  .step[data-step='5'] .input {
+    padding-block: 11px;
+  }
+  .summaryHead {
+    margin-top: 16px;
+  }
+  .message {
+    padding: 10px 14px;
+    line-height: 1.38;
+    min-height: 160px;
+    resize: none;
+  }
+  .terms {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.42;
+  }
+}
+
+/* На последнем шаге кнопка идёт после условий, чтобы их было видно до отправки */
+@media (max-width: 640px), (max-height: 760px) {
+  .sheet[data-step='5'] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .sheet[data-step='5'] .top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #0f0e0d;
+  }
+  .sheet[data-step='5'] .body {
+    flex: 1 0 auto;
+    overflow: visible;
+    padding-bottom: 8px;
+  }
+  .sheet[data-step='5'] .bottom {
+    border-top: 0;
+  }
+  .sheet[data-step='5'] .message {
+    max-height: none;
+  }
+}
